@@ -4,6 +4,7 @@
 
 **Вариант:** 6. Туристический маршрутизатор · **Город / регион:** Уфа/Башкортостан
 
+
 <!-- С ЛР 4: значок автопроверки. Замените OWNER/REPO на свой репозиторий и уберите знаки комментария вокруг строки ниже.
 ![ci](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
 -->
@@ -21,7 +22,7 @@
 
 ## Ссылки
 
-- Доска проекта: [<ссылка на GitHub Project>](https://github.com/users/OrlovKlim1/projects/1)
+- Доска проекта: [<ссылка на GitHub Project>](https://github.com/users/OrlovKlim1/projects/2)
 - Устав проекта: [docs/charter.md](docs/charter.md)
 - Риски и качество: [реестр рисков](docs/risk-register.md), [план качества](docs/quality-plan.md), [правила работы с репозиторием](CONTRIBUTING.md)
 - План проекта: [оценки](docs/estimation.md), [календарный план](docs/schedule.md), [бюджет](docs/budget.md), [коммуникации](docs/communication-plan.md)
