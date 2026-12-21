@@ -1,13 +1,14 @@
 {
-  "_comment": "Правила проверки слоёв в data/processed для scripts/validate_data.py. Замените значения под свой проект.",
+  "_comment": "Правила CI для очищенного туристического слоя проекта в Уфе.",
   "crs": "EPSG:4326",
-  "bbox": [60.0, 56.5, 61.0, 57.1],
+  "bbox": [55.89, 54.67, 56.0, 54.78],
   "max_file_mb": 10,
   "layers": {
-    "boundary":     {"geometry": ["Polygon", "MultiPolygon"], "min_count": 1},
-    "districts":    {"geometry": ["Polygon", "MultiPolygon"], "min_count": 5,   "id": ["osm_type", "osm_id"], "required": ["name"]},
-    "water_points": {"geometry": ["Point"],                   "min_count": 50,  "id": ["osm_type", "osm_id"], "required": ["amenity"]},
-    "parks":        {"geometry": ["Polygon", "MultiPolygon"], "min_count": 20,  "id": ["osm_type", "osm_id"]},
-    "residential":  {"geometry": ["Polygon", "MultiPolygon"], "min_count": 1000, "id": ["osm_type", "osm_id"], "required": ["building"]}
+    "tourist_pois": {
+      "geometry": ["Point"],
+      "min_count": 50,
+      "id": ["osm_type", "osm_id"],
+      "required": ["name", "tourism", "source_url"]
+    }
   }
 }
