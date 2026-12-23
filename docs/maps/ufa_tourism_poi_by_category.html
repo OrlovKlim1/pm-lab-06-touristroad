@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7e414478d08c8a3c23278b70aa0424eb {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+</head>
+<body>
+    
+    <div style="position:fixed;bottom:8px;left:8px;z-index:9999;background:white;padding:5px">© участники OpenStreetMap · <a href="https://www.openstreetmap.org/copyright">ODbL</a></div>
+    
+            <div class="folium-map" id="map_7e414478d08c8a3c23278b70aa0424eb" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7e414478d08c8a3c23278b70aa0424eb = L.map(
+                "map_7e414478d08c8a3c23278b70aa0424eb",
+                {
+                    center: [54.7249825, 55.9441737],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c52bc54ede1d2ff79d4db53b933472f2 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c52bc54ede1d2ff79d4db53b933472f2.addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+            var circle_90223f7ad2a3aabc2bb5583099300ccd = L.circle(
+                [54.7249825, 55.9441737],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": "5, 5", "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+            circle_90223f7ad2a3aabc2bb5583099300ccd.bindTooltip(
+                `<div>
+                     Рабочая зона, допущение до подтверждения заказчиком
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e0ed0f043ee4bf1a0b4fbf08df935ecd = L.circleMarker(
+                [54.7184771, 55.9258453],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_bf291075b80dbd5c89ec508a07cdbddd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8be2dbd3d30496acbeacb50ad85409de = $(`<div id="html_8be2dbd3d30496acbeacb50ad85409de" style="width: 100.0%; height: 100.0%;">Памятник Салавату Юлаеву · attraction<br><a href='https://www.openstreetmap.org/node/656228306'>Источник OSM</a></div>`)[0];
+                popup_bf291075b80dbd5c89ec508a07cdbddd.setContent(html_8be2dbd3d30496acbeacb50ad85409de);
+            
+        
+
+        circle_marker_e0ed0f043ee4bf1a0b4fbf08df935ecd.bindPopup(popup_bf291075b80dbd5c89ec508a07cdbddd)
+        ;
+
+        
+    
+    
+            var circle_marker_979e45f4b54487e6e72be9571ccf9573 = L.circleMarker(
+                [54.7120022, 55.9541867],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_8556913b9fc9b3f85ce8a06330a6af6b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_076ab048d64ec8de9477215b3ef2a824 = $(`<div id="html_076ab048d64ec8de9477215b3ef2a824" style="width: 100.0%; height: 100.0%;">Подвесной мост · viewpoint<br><a href='https://www.openstreetmap.org/node/1097831097'>Источник OSM</a></div>`)[0];
+                popup_8556913b9fc9b3f85ce8a06330a6af6b.setContent(html_076ab048d64ec8de9477215b3ef2a824);
+            
+        
+
+        circle_marker_979e45f4b54487e6e72be9571ccf9573.bindPopup(popup_8556913b9fc9b3f85ce8a06330a6af6b)
+        ;
+
+        
+    
+    
+            var circle_marker_4e0302ad7807e1eb6d44aea1ae317a10 = L.circleMarker(
+                [54.719378, 55.9556808],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_16210f4f16b582bc9aa574f527b96e4a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_503b79e170dc8fde196cb07014b74573 = $(`<div id="html_503b79e170dc8fde196cb07014b74573" style="width: 100.0%; height: 100.0%;">Дом-музей Ш. Худайбердина · museum<br><a href='https://www.openstreetmap.org/node/1777956672'>Источник OSM</a></div>`)[0];
+                popup_16210f4f16b582bc9aa574f527b96e4a.setContent(html_503b79e170dc8fde196cb07014b74573);
+            
+        
+
+        circle_marker_4e0302ad7807e1eb6d44aea1ae317a10.bindPopup(popup_16210f4f16b582bc9aa574f527b96e4a)
+        ;
+
+        
+    
+    
+            var circle_marker_6b73b123918e6f15e48544f3b5474381 = L.circleMarker(
+                [54.7210538, 55.9391146],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_a1b4e05eece3d4fe62a88e2bc48aa0cd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e53d2ccb02e6f921449e9ee6c6727dd2 = $(`<div id="html_e53d2ccb02e6f921449e9ee6c6727dd2" style="width: 100.0%; height: 100.0%;">Музей этнологии и географии · museum<br><a href='https://www.openstreetmap.org/node/2032405389'>Источник OSM</a></div>`)[0];
+                popup_a1b4e05eece3d4fe62a88e2bc48aa0cd.setContent(html_e53d2ccb02e6f921449e9ee6c6727dd2);
+            
+        
+
+        circle_marker_6b73b123918e6f15e48544f3b5474381.bindPopup(popup_a1b4e05eece3d4fe62a88e2bc48aa0cd)
+        ;
+
+        
+    
+    
+            var circle_marker_849a4f2d11911747b1440e2d290c8ce3 = L.circleMarker(
+                [54.7239526, 55.9373121],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_b6c641a44a655af924b67a60fb6f2eeb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d014144bbbaf6421c749341963100087 = $(`<div id="html_d014144bbbaf6421c749341963100087" style="width: 100.0%; height: 100.0%;">Музей истории развития образования · museum<br><a href='https://www.openstreetmap.org/node/2324541422'>Источник OSM</a></div>`)[0];
+                popup_b6c641a44a655af924b67a60fb6f2eeb.setContent(html_d014144bbbaf6421c749341963100087);
+            
+        
+
+        circle_marker_849a4f2d11911747b1440e2d290c8ce3.bindPopup(popup_b6c641a44a655af924b67a60fb6f2eeb)
+        ;
+
+        
+    
+    
+            var circle_marker_6219995350756fbec4f01897391188fd = L.circleMarker(
+                [54.7328113, 55.9449168],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_d3a5080534c3c2944a9623883380bf11 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a81902120f2ce23adc85e3b7220dc76 = $(`<div id="html_8a81902120f2ce23adc85e3b7220dc76" style="width: 100.0%; height: 100.0%;">Музей современного искусства РБ им. Н. Латфуллина · museum<br><a href='https://www.openstreetmap.org/node/2324541423'>Источник OSM</a></div>`)[0];
+                popup_d3a5080534c3c2944a9623883380bf11.setContent(html_8a81902120f2ce23adc85e3b7220dc76);
+            
+        
+
+        circle_marker_6219995350756fbec4f01897391188fd.bindPopup(popup_d3a5080534c3c2944a9623883380bf11)
+        ;
+
+        
+    
+    
+            var circle_marker_ca19c0f4a2b30a74df63c1544bb2c911 = L.circleMarker(
+                [54.7344016, 55.9571786],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_513038ad761e22a61f8810c7151b7480 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c675bfcfbc80070805bc18eb7e387be9 = $(`<div id="html_c675bfcfbc80070805bc18eb7e387be9" style="width: 100.0%; height: 100.0%;">Уфимская художественная галерея · gallery<br><a href='https://www.openstreetmap.org/node/2324541425'>Источник OSM</a></div>`)[0];
+                popup_513038ad761e22a61f8810c7151b7480.setContent(html_c675bfcfbc80070805bc18eb7e387be9);
+            
+        
+
+        circle_marker_ca19c0f4a2b30a74df63c1544bb2c911.bindPopup(popup_513038ad761e22a61f8810c7151b7480)
+        ;
+
+        
+    
+    
+            var circle_marker_ed59b133122fd64facb8cd358d800e37 = L.circleMarker(
+                [54.7312896, 55.9513628],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_1cf642d7cabc39c05feac43c61111423 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_919e0150d864e3ce42fbfd06c5282d6c = $(`<div id="html_919e0150d864e3ce42fbfd06c5282d6c" style="width: 100.0%; height: 100.0%;">выставочный зал Наука и Искусство · gallery<br><a href='https://www.openstreetmap.org/node/2324541427'>Источник OSM</a></div>`)[0];
+                popup_1cf642d7cabc39c05feac43c61111423.setContent(html_919e0150d864e3ce42fbfd06c5282d6c);
+            
+        
+
+        circle_marker_ed59b133122fd64facb8cd358d800e37.bindPopup(popup_1cf642d7cabc39c05feac43c61111423)
+        ;
+
+        
+    
+    
+            var circle_marker_0f3ee0f839ce6a24c8b578928ef8a439 = L.circleMarker(
+                [54.7342228, 55.9516518],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_5d781e4cb08359681ef4ac1536143be9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5751538cfb323dd27ac7d5d8f7bb6361 = $(`<div id="html_5751538cfb323dd27ac7d5d8f7bb6361" style="width: 100.0%; height: 100.0%;">Галерея «Мирас» · gallery<br><a href='https://www.openstreetmap.org/node/2324541428'>Источник OSM</a></div>`)[0];
+                popup_5d781e4cb08359681ef4ac1536143be9.setContent(html_5751538cfb323dd27ac7d5d8f7bb6361);
+            
+        
+
+        circle_marker_0f3ee0f839ce6a24c8b578928ef8a439.bindPopup(popup_5d781e4cb08359681ef4ac1536143be9)
+        ;
+
+        
+    
+    
+            var circle_marker_82db8642aa04c205379a20514d6f77e2 = L.circleMarker(
+                [54.7339594, 55.9509178],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_275614f662adec72e8177885a96b1c7b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b7b7123f148b71426d2d0436cbacdbf3 = $(`<div id="html_b7b7123f148b71426d2d0436cbacdbf3" style="width: 100.0%; height: 100.0%;">Малый выставочный зал Союза художников РБ · gallery<br><a href='https://www.openstreetmap.org/node/2432215637'>Источник OSM</a></div>`)[0];
+                popup_275614f662adec72e8177885a96b1c7b.setContent(html_b7b7123f148b71426d2d0436cbacdbf3);
+            
+        
+
+        circle_marker_82db8642aa04c205379a20514d6f77e2.bindPopup(popup_275614f662adec72e8177885a96b1c7b)
+        ;
+
+        
+    
+    
+            var circle_marker_9dd1eb7c02b7cca35cb0215ad5711510 = L.circleMarker(
+                [54.7391681, 55.95403],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_0c9dacc8c14b739f99e9cc67e835c570 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92eac6f31e88a198ac8788ad4b3cc79a = $(`<div id="html_92eac6f31e88a198ac8788ad4b3cc79a" style="width: 100.0%; height: 100.0%;">Домик куницы · artwork<br><a href='https://www.openstreetmap.org/node/3702818059'>Источник OSM</a></div>`)[0];
+                popup_0c9dacc8c14b739f99e9cc67e835c570.setContent(html_92eac6f31e88a198ac8788ad4b3cc79a);
+            
+        
+
+        circle_marker_9dd1eb7c02b7cca35cb0215ad5711510.bindPopup(popup_0c9dacc8c14b739f99e9cc67e835c570)
+        ;
+
+        
+    
+    
+            var circle_marker_ea3bdc40250f68ea6b3d293d051d12eb = L.circleMarker(
+                [54.7293591, 55.9449385],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_fb6189fcd6443bb548fdabeef420ca9e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_847a6faad6e82d8544801d65965728cc = $(`<div id="html_847a6faad6e82d8544801d65965728cc" style="width: 100.0%; height: 100.0%;">Фрагмент картины Нестерова на стене · artwork<br><a href='https://www.openstreetmap.org/node/3702818082'>Источник OSM</a></div>`)[0];
+                popup_fb6189fcd6443bb548fdabeef420ca9e.setContent(html_847a6faad6e82d8544801d65965728cc);
+            
+        
+
+        circle_marker_ea3bdc40250f68ea6b3d293d051d12eb.bindPopup(popup_fb6189fcd6443bb548fdabeef420ca9e)
+        ;
+
+        
+    
+    
+            var circle_marker_1bace795d3e5a22b3c084c25b2ee13f6 = L.circleMarker(
+                [54.7228244, 55.9524319],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_1a8e9f160f20767d302fa3fbec101de1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a288f439a670e3f7ad2328188dfa197 = $(`<div id="html_6a288f439a670e3f7ad2328188dfa197" style="width: 100.0%; height: 100.0%;">Музей противопожарной службы · museum<br><a href='https://www.openstreetmap.org/node/4358202891'>Источник OSM</a></div>`)[0];
+                popup_1a8e9f160f20767d302fa3fbec101de1.setContent(html_6a288f439a670e3f7ad2328188dfa197);
+            
+        
+
+        circle_marker_1bace795d3e5a22b3c084c25b2ee13f6.bindPopup(popup_1a8e9f160f20767d302fa3fbec101de1)
+        ;
+
+        
+    
+    
+            var circle_marker_2b0fb0a82f92dcc725efd5cb3f3d3be5 = L.circleMarker(
+                [54.7328009, 55.9526852],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_72c4b09560d8bda89c75b73d0b990a10 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_915b5936072cc0dfb3c2ff3995fd4a62 = $(`<div id="html_915b5936072cc0dfb3c2ff3995fd4a62" style="width: 100.0%; height: 100.0%;">Памятник геодезистам · artwork<br><a href='https://www.openstreetmap.org/node/4424587890'>Источник OSM</a></div>`)[0];
+                popup_72c4b09560d8bda89c75b73d0b990a10.setContent(html_915b5936072cc0dfb3c2ff3995fd4a62);
+            
+        
+
+        circle_marker_2b0fb0a82f92dcc725efd5cb3f3d3be5.bindPopup(popup_72c4b09560d8bda89c75b73d0b990a10)
+        ;
+
+        
+    
+    
+            var circle_marker_42e6b8b1ea598bd3371904429d03dffa = L.circleMarker(
+                [54.7398285, 55.9552527],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_5804bbbec6d0ed897e18f110bfab6d72 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a569bd8dcb3ea948dcf0c328e8b60c78 = $(`<div id="html_a569bd8dcb3ea948dcf0c328e8b60c78" style="width: 100.0%; height: 100.0%;">Памятник хоккейным болельщикам · attraction<br><a href='https://www.openstreetmap.org/node/5848189713'>Источник OSM</a></div>`)[0];
+                popup_5804bbbec6d0ed897e18f110bfab6d72.setContent(html_a569bd8dcb3ea948dcf0c328e8b60c78);
+            
+        
+
+        circle_marker_42e6b8b1ea598bd3371904429d03dffa.bindPopup(popup_5804bbbec6d0ed897e18f110bfab6d72)
+        ;
+
+        
+    
+    
+            var circle_marker_60979f21d77b161b0c8b59655c21b331 = L.circleMarker(
+                [54.7410228, 55.951162],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_ca1a3006872880a873d4b2b446d4a720 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23f7e469913ec0e7e885ffcd31a3a867 = $(`<div id="html_23f7e469913ec0e7e885ffcd31a3a867" style="width: 100.0%; height: 100.0%;">Крайняя точка Европы · artwork<br><a href='https://www.openstreetmap.org/node/6652837207'>Источник OSM</a></div>`)[0];
+                popup_ca1a3006872880a873d4b2b446d4a720.setContent(html_23f7e469913ec0e7e885ffcd31a3a867);
+            
+        
+
+        circle_marker_60979f21d77b161b0c8b59655c21b331.bindPopup(popup_ca1a3006872880a873d4b2b446d4a720)
+        ;
+
+        
+    
+    
+            var circle_marker_032db13e3ed68b59dc3015e66d52cc49 = L.circleMarker(
+                [54.7333502, 55.9479618],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_3fbf8e650a0fe6880f5e1adabd3e485d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_399360a203a7f8910f1973c5d8f93537 = $(`<div id="html_399360a203a7f8910f1973c5d8f93537" style="width: 100.0%; height: 100.0%;">Клещ Валера II · artwork<br><a href='https://www.openstreetmap.org/node/8006514535'>Источник OSM</a></div>`)[0];
+                popup_3fbf8e650a0fe6880f5e1adabd3e485d.setContent(html_399360a203a7f8910f1973c5d8f93537);
+            
+        
+
+        circle_marker_032db13e3ed68b59dc3015e66d52cc49.bindPopup(popup_3fbf8e650a0fe6880f5e1adabd3e485d)
+        ;
+
+        
+    
+    
+            var circle_marker_e3a72afdea9b147af5439a761eee008e = L.circleMarker(
+                [54.7214922, 55.9465535],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_48195cdeaab667f9cc318da5a13bc6b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e038c4aab0349f8d0ea8d9d60f84f082 = $(`<div id="html_e038c4aab0349f8d0ea8d9d60f84f082" style="width: 100.0%; height: 100.0%;">гостиница Метрополь · attraction<br><a href='https://www.openstreetmap.org/node/10300345409'>Источник OSM</a></div>`)[0];
+                popup_48195cdeaab667f9cc318da5a13bc6b7.setContent(html_e038c4aab0349f8d0ea8d9d60f84f082);
+            
+        
+
+        circle_marker_e3a72afdea9b147af5439a761eee008e.bindPopup(popup_48195cdeaab667f9cc318da5a13bc6b7)
+        ;
+
+        
+    
+    
+            var circle_marker_d95fdc79d3ff1d41389ccf2e0da352af = L.circleMarker(
+                [54.7280079, 55.9463686],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_ea76739742e9449d2622f490ff6b1063 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9275a587be02282ce0c9b1e880c45787 = $(`<div id="html_9275a587be02282ce0c9b1e880c45787" style="width: 100.0%; height: 100.0%;">Мальчик с кураем · artwork<br><a href='https://www.openstreetmap.org/node/10797280700'>Источник OSM</a></div>`)[0];
+                popup_ea76739742e9449d2622f490ff6b1063.setContent(html_9275a587be02282ce0c9b1e880c45787);
+            
+        
+
+        circle_marker_d95fdc79d3ff1d41389ccf2e0da352af.bindPopup(popup_ea76739742e9449d2622f490ff6b1063)
+        ;
+
+        
+    
+    
+            var circle_marker_e00f856442d6d3fc4b0f19e698194732 = L.circleMarker(
+                [54.733613, 55.9513407],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_5305a1b0033b38db7825fb7b416a0dd0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_935567a103f0457baf2e017c1cf145de = $(`<div id="html_935567a103f0457baf2e017c1cf145de" style="width: 100.0%; height: 100.0%;">Музей истории города Уфы · museum<br><a href='https://www.openstreetmap.org/node/10837414697'>Источник OSM</a></div>`)[0];
+                popup_5305a1b0033b38db7825fb7b416a0dd0.setContent(html_935567a103f0457baf2e017c1cf145de);
+            
+        
+
+        circle_marker_e00f856442d6d3fc4b0f19e698194732.bindPopup(popup_5305a1b0033b38db7825fb7b416a0dd0)
+        ;
+
+        
+    
+    
+            var circle_marker_652568804ef586bab6c207ab550da5da = L.circleMarker(
+                [54.7276342, 55.9455349],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_e468339ea8f5b5cd7c49afc297bc9631 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0419eb1ed29a3a1df3954800bd16c2fa = $(`<div id="html_0419eb1ed29a3a1df3954800bd16c2fa" style="width: 100.0%; height: 100.0%;">Поцелуй · artwork<br><a href='https://www.openstreetmap.org/node/10887499348'>Источник OSM</a></div>`)[0];
+                popup_e468339ea8f5b5cd7c49afc297bc9631.setContent(html_0419eb1ed29a3a1df3954800bd16c2fa);
+            
+        
+
+        circle_marker_652568804ef586bab6c207ab550da5da.bindPopup(popup_e468339ea8f5b5cd7c49afc297bc9631)
+        ;
+
+        
+    
+    
+            var circle_marker_cc56ba64dcddd0b0fad6986db68deb79 = L.circleMarker(
+                [54.7206688, 55.9448329],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_93c77a968d1973c5de7bce5e308a30e8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f1d13c0155fd094fe1278e610dea770 = $(`<div id="html_9f1d13c0155fd094fe1278e610dea770" style="width: 100.0%; height: 100.0%;">ArtTerria · attraction<br><a href='https://www.openstreetmap.org/node/11013410901'>Источник OSM</a></div>`)[0];
+                popup_93c77a968d1973c5de7bce5e308a30e8.setContent(html_9f1d13c0155fd094fe1278e610dea770);
+            
+        
+
+        circle_marker_cc56ba64dcddd0b0fad6986db68deb79.bindPopup(popup_93c77a968d1973c5de7bce5e308a30e8)
+        ;
+
+        
+    
+    
+            var circle_marker_d1a902fd7cdb353485c4ef81b79df323 = L.circleMarker(
+                [54.7025114, 55.9496805],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_8bd4243e4ea74041cad98f8a9ce27125 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ab5947fa5bf0f49cdeefc31781e95a86 = $(`<div id="html_ab5947fa5bf0f49cdeefc31781e95a86" style="width: 100.0%; height: 100.0%;">УФА · artwork<br><a href='https://www.openstreetmap.org/node/11092659496'>Источник OSM</a></div>`)[0];
+                popup_8bd4243e4ea74041cad98f8a9ce27125.setContent(html_ab5947fa5bf0f49cdeefc31781e95a86);
+            
+        
+
+        circle_marker_d1a902fd7cdb353485c4ef81b79df323.bindPopup(popup_8bd4243e4ea74041cad98f8a9ce27125)
+        ;
+
+        
+    
+    
+            var circle_marker_6dd4254314792261a45f1c6959fea9db = L.circleMarker(
+                [54.7035874, 55.9504086],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_97cca00c107cd493e1f0fd2ce6a388f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ff0353a77ec258ce3d07b100fd8d33f = $(`<div id="html_7ff0353a77ec258ce3d07b100fd8d33f" style="width: 100.0%; height: 100.0%;">UFA · artwork<br><a href='https://www.openstreetmap.org/node/11092659498'>Источник OSM</a></div>`)[0];
+                popup_97cca00c107cd493e1f0fd2ce6a388f5.setContent(html_7ff0353a77ec258ce3d07b100fd8d33f);
+            
+        
+
+        circle_marker_6dd4254314792261a45f1c6959fea9db.bindPopup(popup_97cca00c107cd493e1f0fd2ce6a388f5)
+        ;
+
+        
+    
+    
+            var circle_marker_e02021b85b19f83871b7ce752f717839 = L.circleMarker(
+                [54.7195021, 55.9443007],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_0c4382f1b706b491e09ff5c3d40c4bf9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca949d5f3b9ee83a33de5a0aa0e5e664 = $(`<div id="html_ca949d5f3b9ee83a33de5a0aa0e5e664" style="width: 100.0%; height: 100.0%;">Инфинити 2150 · artwork<br><a href='https://www.openstreetmap.org/node/11178669075'>Источник OSM</a></div>`)[0];
+                popup_0c4382f1b706b491e09ff5c3d40c4bf9.setContent(html_ca949d5f3b9ee83a33de5a0aa0e5e664);
+            
+        
+
+        circle_marker_e02021b85b19f83871b7ce752f717839.bindPopup(popup_0c4382f1b706b491e09ff5c3d40c4bf9)
+        ;
+
+        
+    
+    
+            var circle_marker_74f9aae9f90f9217a4b63a146f2b7bd3 = L.circleMarker(
+                [54.7196361, 55.9443565],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_9b9866b7cf05e0d9f060ab97feded235 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ba714e2dc50a9eda450983d612b9dd01 = $(`<div id="html_ba714e2dc50a9eda450983d612b9dd01" style="width: 100.0%; height: 100.0%;">Мера времени · artwork<br><a href='https://www.openstreetmap.org/node/11178669076'>Источник OSM</a></div>`)[0];
+                popup_9b9866b7cf05e0d9f060ab97feded235.setContent(html_ba714e2dc50a9eda450983d612b9dd01);
+            
+        
+
+        circle_marker_74f9aae9f90f9217a4b63a146f2b7bd3.bindPopup(popup_9b9866b7cf05e0d9f060ab97feded235)
+        ;
+
+        
+    
+    
+            var circle_marker_0f97f62c42072ee7cc25ff45694fd873 = L.circleMarker(
+                [54.7198692, 55.9444522],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_1e9747666862d44c999c46259a6af611 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_50ffe7b4da5027d117e4654794182b62 = $(`<div id="html_50ffe7b4da5027d117e4654794182b62" style="width: 100.0%; height: 100.0%;">Утро · artwork<br><a href='https://www.openstreetmap.org/node/11178669077'>Источник OSM</a></div>`)[0];
+                popup_1e9747666862d44c999c46259a6af611.setContent(html_50ffe7b4da5027d117e4654794182b62);
+            
+        
+
+        circle_marker_0f97f62c42072ee7cc25ff45694fd873.bindPopup(popup_1e9747666862d44c999c46259a6af611)
+        ;
+
+        
+    
+    
+            var circle_marker_ca46616fcfe5f39c85d10064c9eede0a = L.circleMarker(
+                [54.7200736, 55.9445413],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_c64627b07ec571f8f3dc5a554d9037b1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf912171bcb07a4f9989dc15ed0c2686 = $(`<div id="html_bf912171bcb07a4f9989dc15ed0c2686" style="width: 100.0%; height: 100.0%;">Белая река · artwork<br><a href='https://www.openstreetmap.org/node/11178669078'>Источник OSM</a></div>`)[0];
+                popup_c64627b07ec571f8f3dc5a554d9037b1.setContent(html_bf912171bcb07a4f9989dc15ed0c2686);
+            
+        
+
+        circle_marker_ca46616fcfe5f39c85d10064c9eede0a.bindPopup(popup_c64627b07ec571f8f3dc5a554d9037b1)
+        ;
+
+        
+    
+    
+            var circle_marker_3165faefe08827f0f8cfbce7aab1a141 = L.circleMarker(
+                [54.7202653, 55.9446291],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_1652ca4781f1485a057dd809f270cd89 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b209b0a525e6a64ebd6eb98b17219ccc = $(`<div id="html_b209b0a525e6a64ebd6eb98b17219ccc" style="width: 100.0%; height: 100.0%;">Галактика · artwork<br><a href='https://www.openstreetmap.org/node/11178669079'>Источник OSM</a></div>`)[0];
+                popup_1652ca4781f1485a057dd809f270cd89.setContent(html_b209b0a525e6a64ebd6eb98b17219ccc);
+            
+        
+
+        circle_marker_3165faefe08827f0f8cfbce7aab1a141.bindPopup(popup_1652ca4781f1485a057dd809f270cd89)
+        ;
+
+        
+    
+    
+            var circle_marker_51936996aadd880ccaa0f58bbd57040a = L.circleMarker(
+                [54.7207444, 55.9448421],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_65f6e8278953547bc6e7be9ec5a6b1f9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31b092b1f0b93b38f633f83e18029006 = $(`<div id="html_31b092b1f0b93b38f633f83e18029006" style="width: 100.0%; height: 100.0%;">Анаклия · artwork<br><a href='https://www.openstreetmap.org/node/11178669080'>Источник OSM</a></div>`)[0];
+                popup_65f6e8278953547bc6e7be9ec5a6b1f9.setContent(html_31b092b1f0b93b38f633f83e18029006);
+            
+        
+
+        circle_marker_51936996aadd880ccaa0f58bbd57040a.bindPopup(popup_65f6e8278953547bc6e7be9ec5a6b1f9)
+        ;
+
+        
+    
+    
+            var circle_marker_9e51b98150c5de9224c73393d9383b76 = L.circleMarker(
+                [54.7209364, 55.944942],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_18a785923e6e3fb297baa72d36eacf03 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c3527ea9fd1b66fa08bdc860326324d5 = $(`<div id="html_c3527ea9fd1b66fa08bdc860326324d5" style="width: 100.0%; height: 100.0%;">Аполлон · artwork<br><a href='https://www.openstreetmap.org/node/11178669081'>Источник OSM</a></div>`)[0];
+                popup_18a785923e6e3fb297baa72d36eacf03.setContent(html_c3527ea9fd1b66fa08bdc860326324d5);
+            
+        
+
+        circle_marker_9e51b98150c5de9224c73393d9383b76.bindPopup(popup_18a785923e6e3fb297baa72d36eacf03)
+        ;
+
+        
+    
+    
+            var circle_marker_97de024b1a9ae6652a204581d3a3ece4 = L.circleMarker(
+                [54.721106, 55.9450218],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_0f4171d1dff9b8edcee432b220d34233 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f8ee68165b826a6fbe0889485f1840fc = $(`<div id="html_f8ee68165b826a6fbe0889485f1840fc" style="width: 100.0%; height: 100.0%;">Мать и дитя · artwork<br><a href='https://www.openstreetmap.org/node/11178669082'>Источник OSM</a></div>`)[0];
+                popup_0f4171d1dff9b8edcee432b220d34233.setContent(html_f8ee68165b826a6fbe0889485f1840fc);
+            
+        
+
+        circle_marker_97de024b1a9ae6652a204581d3a3ece4.bindPopup(popup_0f4171d1dff9b8edcee432b220d34233)
+        ;
+
+        
+    
+    
+            var circle_marker_fa81808189b863d311b16cecd902514f = L.circleMarker(
+                [54.7205493, 55.94475],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_3f1391c64524dfc9e08c91a04d9a3666 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_97108e3ff41a5e2c742a3b1e719208ef = $(`<div id="html_97108e3ff41a5e2c742a3b1e719208ef" style="width: 100.0%; height: 100.0%;">Похищение Европы · artwork<br><a href='https://www.openstreetmap.org/node/11178669083'>Источник OSM</a></div>`)[0];
+                popup_3f1391c64524dfc9e08c91a04d9a3666.setContent(html_97108e3ff41a5e2c742a3b1e719208ef);
+            
+        
+
+        circle_marker_fa81808189b863d311b16cecd902514f.bindPopup(popup_3f1391c64524dfc9e08c91a04d9a3666)
+        ;
+
+        
+    
+    
+            var circle_marker_ed8e486d273a0ae2e33f442011952112 = L.circleMarker(
+                [54.7212907, 55.9451062],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_ac6a8617a7a7126f23555a6dbbfae789 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cdc5500f2b9234b34c89582a550adf00 = $(`<div id="html_cdc5500f2b9234b34c89582a550adf00" style="width: 100.0%; height: 100.0%;">Евразия · artwork<br><a href='https://www.openstreetmap.org/node/11178669084'>Источник OSM</a></div>`)[0];
+                popup_ac6a8617a7a7126f23555a6dbbfae789.setContent(html_cdc5500f2b9234b34c89582a550adf00);
+            
+        
+
+        circle_marker_ed8e486d273a0ae2e33f442011952112.bindPopup(popup_ac6a8617a7a7126f23555a6dbbfae789)
+        ;
+
+        
+    
+    
+            var circle_marker_9ffe39ecd424a731c8fe6c107f2f492e = L.circleMarker(
+                [54.7214713, 55.9451858],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_d674d27a9403e3da4c2a9b1aab69ef67 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_54f7d60c8dd95c180bd87593dfabda9a = $(`<div id="html_54f7d60c8dd95c180bd87593dfabda9a" style="width: 100.0%; height: 100.0%;">В будущее Мисаки · artwork<br><a href='https://www.openstreetmap.org/node/11178669085'>Источник OSM</a></div>`)[0];
+                popup_d674d27a9403e3da4c2a9b1aab69ef67.setContent(html_54f7d60c8dd95c180bd87593dfabda9a);
+            
+        
+
+        circle_marker_9ffe39ecd424a731c8fe6c107f2f492e.bindPopup(popup_d674d27a9403e3da4c2a9b1aab69ef67)
+        ;
+
+        
+    
+    
+            var circle_marker_a49a1d419f73091bf69ee093b7737744 = L.circleMarker(
+                [54.7199899, 55.9504565],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_330f29d05d5c4c6867b9ccc47e52d3bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_614f86195a197c89cb8f9893b0390e99 = $(`<div id="html_614f86195a197c89cb8f9893b0390e99" style="width: 100.0%; height: 100.0%;">Капсула времени · artwork<br><a href='https://www.openstreetmap.org/node/11182945160'>Источник OSM</a></div>`)[0];
+                popup_330f29d05d5c4c6867b9ccc47e52d3bd.setContent(html_614f86195a197c89cb8f9893b0390e99);
+            
+        
+
+        circle_marker_a49a1d419f73091bf69ee093b7737744.bindPopup(popup_330f29d05d5c4c6867b9ccc47e52d3bd)
+        ;
+
+        
+    
+    
+            var circle_marker_7ae2fc954b5fce2a8275a401cbb4748e = L.circleMarker(
+                [54.72756480000001, 55.945659],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_a5a5981b2ca1e7bd243988e654d68f20 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77f26252438366635fbe84237b405c50 = $(`<div id="html_77f26252438366635fbe84237b405c50" style="width: 100.0%; height: 100.0%;">Zaman · gallery<br><a href='https://www.openstreetmap.org/node/11464680257'>Источник OSM</a></div>`)[0];
+                popup_a5a5981b2ca1e7bd243988e654d68f20.setContent(html_77f26252438366635fbe84237b405c50);
+            
+        
+
+        circle_marker_7ae2fc954b5fce2a8275a401cbb4748e.bindPopup(popup_a5a5981b2ca1e7bd243988e654d68f20)
+        ;
+
+        
+    
+    
+            var circle_marker_1254f54a6f365a8041ef5c43324f8961 = L.circleMarker(
+                [54.7277867, 55.9479127],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_b9638231ec39e9f9a5acd785a00befbe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_913074b65711625a75c0b49c7179f6d1 = $(`<div id="html_913074b65711625a75c0b49c7179f6d1" style="width: 100.0%; height: 100.0%;">План города Уфы · artwork<br><a href='https://www.openstreetmap.org/node/11736743458'>Источник OSM</a></div>`)[0];
+                popup_b9638231ec39e9f9a5acd785a00befbe.setContent(html_913074b65711625a75c0b49c7179f6d1);
+            
+        
+
+        circle_marker_1254f54a6f365a8041ef5c43324f8961.bindPopup(popup_b9638231ec39e9f9a5acd785a00befbe)
+        ;
+
+        
+    
+    
+            var circle_marker_c0daa5e67dec3bd81f94ed293f74e3ee = L.circleMarker(
+                [54.727788, 55.9458311],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_dcd03c0634c5c16b1d91ac21b6e75afa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45acb464621885a5c4e36d6873383743 = $(`<div id="html_45acb464621885a5c4e36d6873383743" style="width: 100.0%; height: 100.0%;">Стена моряка · artwork<br><a href='https://www.openstreetmap.org/node/11738172476'>Источник OSM</a></div>`)[0];
+                popup_dcd03c0634c5c16b1d91ac21b6e75afa.setContent(html_45acb464621885a5c4e36d6873383743);
+            
+        
+
+        circle_marker_c0daa5e67dec3bd81f94ed293f74e3ee.bindPopup(popup_dcd03c0634c5c16b1d91ac21b6e75afa)
+        ;
+
+        
+    
+    
+            var circle_marker_da10ccac30af8b7de6830d3deaafc9fb = L.circleMarker(
+                [54.7393111, 55.9533591],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_90630938d1d4fe10b205879adc5fb26b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44d5504d6dbbf64e9c6c960ae911b4bb = $(`<div id="html_44d5504d6dbbf64e9c6c960ae911b4bb" style="width: 100.0%; height: 100.0%;">Юноша, играющий на дудочке · artwork<br><a href='https://www.openstreetmap.org/node/12058949496'>Источник OSM</a></div>`)[0];
+                popup_90630938d1d4fe10b205879adc5fb26b.setContent(html_44d5504d6dbbf64e9c6c960ae911b4bb);
+            
+        
+
+        circle_marker_da10ccac30af8b7de6830d3deaafc9fb.bindPopup(popup_90630938d1d4fe10b205879adc5fb26b)
+        ;
+
+        
+    
+    
+            var circle_marker_c4924b65d44a0e984e519127be326552 = L.circleMarker(
+                [54.7393521, 55.9529437],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_cc5cc13bdf899e30d8d8ed3c761af5af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea6ebd2f0fb624130f1ce76865ceb9f5 = $(`<div id="html_ea6ebd2f0fb624130f1ce76865ceb9f5" style="width: 100.0%; height: 100.0%;">Двушка с ребенком · artwork<br><a href='https://www.openstreetmap.org/node/12058949497'>Источник OSM</a></div>`)[0];
+                popup_cc5cc13bdf899e30d8d8ed3c761af5af.setContent(html_ea6ebd2f0fb624130f1ce76865ceb9f5);
+            
+        
+
+        circle_marker_c4924b65d44a0e984e519127be326552.bindPopup(popup_cc5cc13bdf899e30d8d8ed3c761af5af)
+        ;
+
+        
+    
+    
+            var circle_marker_7544d201e171ba3f25252e4e02cbec2e = L.circleMarker(
+                [54.73942, 55.9525578],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_3ca0f662af504b39674ae6fcd3d643d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_422a92a92f966cb3ec9980364eff7459 = $(`<div id="html_422a92a92f966cb3ec9980364eff7459" style="width: 100.0%; height: 100.0%;">Девочка и олененок · artwork<br><a href='https://www.openstreetmap.org/node/12058949498'>Источник OSM</a></div>`)[0];
+                popup_3ca0f662af504b39674ae6fcd3d643d5.setContent(html_422a92a92f966cb3ec9980364eff7459);
+            
+        
+
+        circle_marker_7544d201e171ba3f25252e4e02cbec2e.bindPopup(popup_3ca0f662af504b39674ae6fcd3d643d5)
+        ;
+
+        
+    
+    
+            var circle_marker_234197968822cab6523155f7cb268087 = L.circleMarker(
+                [54.7393351, 55.9524868],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_f0d97c41450f6d629187e1c122f7d9be = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d33f87a128d3e2c95b8630363ff83165 = $(`<div id="html_d33f87a128d3e2c95b8630363ff83165" style="width: 100.0%; height: 100.0%;">Влюбленная пара · artwork<br><a href='https://www.openstreetmap.org/node/12058949499'>Источник OSM</a></div>`)[0];
+                popup_f0d97c41450f6d629187e1c122f7d9be.setContent(html_d33f87a128d3e2c95b8630363ff83165);
+            
+        
+
+        circle_marker_234197968822cab6523155f7cb268087.bindPopup(popup_f0d97c41450f6d629187e1c122f7d9be)
+        ;
+
+        
+    
+    
+            var circle_marker_ef01614144c125feccbbcda8baf366fe = L.circleMarker(
+                [54.73927109999999, 55.9528901],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_bda5fcb163ff2c5945e85604c887aba8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f63b810cfa0d37531dd12d373c62f12 = $(`<div id="html_6f63b810cfa0d37531dd12d373c62f12" style="width: 100.0%; height: 100.0%;">Семья · artwork<br><a href='https://www.openstreetmap.org/node/12058949500'>Источник OSM</a></div>`)[0];
+                popup_bda5fcb163ff2c5945e85604c887aba8.setContent(html_6f63b810cfa0d37531dd12d373c62f12);
+            
+        
+
+        circle_marker_ef01614144c125feccbbcda8baf366fe.bindPopup(popup_bda5fcb163ff2c5945e85604c887aba8)
+        ;
+
+        
+    
+    
+            var circle_marker_acedebda56c30c8f0e26e38975d8da42 = L.circleMarker(
+                [54.73919019999999, 55.9533418],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_9b0b67a5e3dfc56c8464c2421156c804 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_91a89e599afe4bc8e51acf4ec1d44465 = $(`<div id="html_91a89e599afe4bc8e51acf4ec1d44465" style="width: 100.0%; height: 100.0%;">Девочка с книгой · artwork<br><a href='https://www.openstreetmap.org/node/12058949501'>Источник OSM</a></div>`)[0];
+                popup_9b0b67a5e3dfc56c8464c2421156c804.setContent(html_91a89e599afe4bc8e51acf4ec1d44465);
+            
+        
+
+        circle_marker_acedebda56c30c8f0e26e38975d8da42.bindPopup(popup_9b0b67a5e3dfc56c8464c2421156c804)
+        ;
+
+        
+    
+    
+            var circle_marker_11505608d4fe5c37663d6db8ccc6caab = L.circleMarker(
+                [54.7394488, 55.9513536],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_2eb1fcea0960081e4dc92981a5c5e280 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40ebf30c93580a60dc575bb282844f0b = $(`<div id="html_40ebf30c93580a60dc575bb282844f0b" style="width: 100.0%; height: 100.0%;">Дети на качелях · artwork<br><a href='https://www.openstreetmap.org/node/12058949502'>Источник OSM</a></div>`)[0];
+                popup_2eb1fcea0960081e4dc92981a5c5e280.setContent(html_40ebf30c93580a60dc575bb282844f0b);
+            
+        
+
+        circle_marker_11505608d4fe5c37663d6db8ccc6caab.bindPopup(popup_2eb1fcea0960081e4dc92981a5c5e280)
+        ;
+
+        
+    
+    
+            var circle_marker_2b7bbbfdce2556981416c188a512cb5f = L.circleMarker(
+                [54.73955969999999, 55.9516193],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_198855f6564bf4f3fbbda9037706d671 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_036841663eb146feec93608a1e3e0818 = $(`<div id="html_036841663eb146feec93608a1e3e0818" style="width: 100.0%; height: 100.0%;">Мальчик с собакой · artwork<br><a href='https://www.openstreetmap.org/node/12058949505'>Источник OSM</a></div>`)[0];
+                popup_198855f6564bf4f3fbbda9037706d671.setContent(html_036841663eb146feec93608a1e3e0818);
+            
+        
+
+        circle_marker_2b7bbbfdce2556981416c188a512cb5f.bindPopup(popup_198855f6564bf4f3fbbda9037706d671)
+        ;
+
+        
+    
+    
+            var circle_marker_ea4d7292e260b8414a7754bf305935d7 = L.circleMarker(
+                [54.7398233, 55.95008],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_aaa40026855140d5da39a0a5aa7b3fae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b947ab0ab626adb5a92aee3c254f7048 = $(`<div id="html_b947ab0ab626adb5a92aee3c254f7048" style="width: 100.0%; height: 100.0%;">Семья аистов · artwork<br><a href='https://www.openstreetmap.org/node/12058949506'>Источник OSM</a></div>`)[0];
+                popup_aaa40026855140d5da39a0a5aa7b3fae.setContent(html_b947ab0ab626adb5a92aee3c254f7048);
+            
+        
+
+        circle_marker_ea4d7292e260b8414a7754bf305935d7.bindPopup(popup_aaa40026855140d5da39a0a5aa7b3fae)
+        ;
+
+        
+    
+    
+            var circle_marker_95fcf8bd573c755fe5ca41abc0d5cc43 = L.circleMarker(
+                [54.7398632, 55.949791],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_3c17f805b85849a39bf434532b7ab230 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4c268b4cba83518c0aa681fb93203eb7 = $(`<div id="html_4c268b4cba83518c0aa681fb93203eb7" style="width: 100.0%; height: 100.0%;">Старушка · artwork<br><a href='https://www.openstreetmap.org/node/12058949507'>Источник OSM</a></div>`)[0];
+                popup_3c17f805b85849a39bf434532b7ab230.setContent(html_4c268b4cba83518c0aa681fb93203eb7);
+            
+        
+
+        circle_marker_95fcf8bd573c755fe5ca41abc0d5cc43.bindPopup(popup_3c17f805b85849a39bf434532b7ab230)
+        ;
+
+        
+    
+    
+            var circle_marker_1d3b1c6f9a1883e7133b4d9a3e52de29 = L.circleMarker(
+                [54.7399082, 55.9494379],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_343ef76b7ec84efdf399c8d66f2afabf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_99326de1e49282f4eade16f704a6a133 = $(`<div id="html_99326de1e49282f4eade16f704a6a133" style="width: 100.0%; height: 100.0%;">Семья медведей · artwork<br><a href='https://www.openstreetmap.org/node/12058949508'>Источник OSM</a></div>`)[0];
+                popup_343ef76b7ec84efdf399c8d66f2afabf.setContent(html_99326de1e49282f4eade16f704a6a133);
+            
+        
+
+        circle_marker_1d3b1c6f9a1883e7133b4d9a3e52de29.bindPopup(popup_343ef76b7ec84efdf399c8d66f2afabf)
+        ;
+
+        
+    
+    
+            var circle_marker_c310338bf5cf54d37c59c37e68951493 = L.circleMarker(
+                [54.7397283, 55.9500523],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_f331599973c02daf69f42e54a7e45720 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f3dd33cb9f5d4a0f1cba1dbc77e32ef = $(`<div id="html_3f3dd33cb9f5d4a0f1cba1dbc77e32ef" style="width: 100.0%; height: 100.0%;">Семья · artwork<br><a href='https://www.openstreetmap.org/node/12058949509'>Источник OSM</a></div>`)[0];
+                popup_f331599973c02daf69f42e54a7e45720.setContent(html_3f3dd33cb9f5d4a0f1cba1dbc77e32ef);
+            
+        
+
+        circle_marker_c310338bf5cf54d37c59c37e68951493.bindPopup(popup_f331599973c02daf69f42e54a7e45720)
+        ;
+
+        
+    
+    
+            var circle_marker_8762b6431bbbace9a3bf08a0ea64134a = L.circleMarker(
+                [54.7398412, 55.9494015],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_48fd96570430b1990ebe97978df916a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95424380f7176808671911a4d6de0aa5 = $(`<div id="html_95424380f7176808671911a4d6de0aa5" style="width: 100.0%; height: 100.0%;">Мама с ребенком · artwork<br><a href='https://www.openstreetmap.org/node/12058949510'>Источник OSM</a></div>`)[0];
+                popup_48fd96570430b1990ebe97978df916a6.setContent(html_95424380f7176808671911a4d6de0aa5);
+            
+        
+
+        circle_marker_8762b6431bbbace9a3bf08a0ea64134a.bindPopup(popup_48fd96570430b1990ebe97978df916a6)
+        ;
+
+        
+    
+    
+            var circle_marker_72af8582464581bb7b9308ecdaff3c24 = L.circleMarker(
+                [54.7397883, 55.9497719],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_0ca0ec99fa2901891c8cbc4fd6b13301 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7fe678d341dedfb10d4d4f4c1cc06b69 = $(`<div id="html_7fe678d341dedfb10d4d4f4c1cc06b69" style="width: 100.0%; height: 100.0%;">Дедушка и шахматы · artwork<br><a href='https://www.openstreetmap.org/node/12058949511'>Источник OSM</a></div>`)[0];
+                popup_0ca0ec99fa2901891c8cbc4fd6b13301.setContent(html_7fe678d341dedfb10d4d4f4c1cc06b69);
+            
+        
+
+        circle_marker_72af8582464581bb7b9308ecdaff3c24.bindPopup(popup_0ca0ec99fa2901891c8cbc4fd6b13301)
+        ;
+
+        
+    
+    
+            var circle_marker_f2940394df72a7596b82f89396650007 = L.circleMarker(
+                [54.7399891, 55.9490017],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_7216a2bf05f9d06f5e5a7661840afe6c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2147221281137e7a09ca64b4200f1da1 = $(`<div id="html_2147221281137e7a09ca64b4200f1da1" style="width: 100.0%; height: 100.0%;">Танцующие девочки · artwork<br><a href='https://www.openstreetmap.org/node/12058949512'>Источник OSM</a></div>`)[0];
+                popup_7216a2bf05f9d06f5e5a7661840afe6c.setContent(html_2147221281137e7a09ca64b4200f1da1);
+            
+        
+
+        circle_marker_f2940394df72a7596b82f89396650007.bindPopup(popup_7216a2bf05f9d06f5e5a7661840afe6c)
+        ;
+
+        
+    
+    
+            var circle_marker_f3c84617f38766592303ba2359a2b716 = L.circleMarker(
+                [54.7399112, 55.9489706],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_bbfe64849aa048e8baa9fde143675ad6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c9719e787fef574b64b1b9e6f32f0672 = $(`<div id="html_c9719e787fef574b64b1b9e6f32f0672" style="width: 100.0%; height: 100.0%;">Мальчик с самолетом · artwork<br><a href='https://www.openstreetmap.org/node/12058949513'>Источник OSM</a></div>`)[0];
+                popup_bbfe64849aa048e8baa9fde143675ad6.setContent(html_c9719e787fef574b64b1b9e6f32f0672);
+            
+        
+
+        circle_marker_f3c84617f38766592303ba2359a2b716.bindPopup(popup_bbfe64849aa048e8baa9fde143675ad6)
+        ;
+
+        
+    
+    
+            var circle_marker_a13ec1b32b734e954f5db37602e0e266 = L.circleMarker(
+                [54.7277537, 55.9399057],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_46829015e50b34d31eaefb36e4a1c7da = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37001842c050b50047fa895e6417bc89 = $(`<div id="html_37001842c050b50047fa895e6417bc89" style="width: 100.0%; height: 100.0%;">Довлатов · artwork<br><a href='https://www.openstreetmap.org/node/12069559688'>Источник OSM</a></div>`)[0];
+                popup_46829015e50b34d31eaefb36e4a1c7da.setContent(html_37001842c050b50047fa895e6417bc89);
+            
+        
+
+        circle_marker_a13ec1b32b734e954f5db37602e0e266.bindPopup(popup_46829015e50b34d31eaefb36e4a1c7da)
+        ;
+
+        
+    
+    
+            var circle_marker_cd4381a55bd517c44862d5249c6ee81f = L.circleMarker(
+                [54.7328263, 55.9436113],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_cc2ff389d2421a6719cb538331ddc928 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_faa7f3160db2b24c33d5ba3a4b155b84 = $(`<div id="html_faa7f3160db2b24c33d5ba3a4b155b84" style="width: 100.0%; height: 100.0%;">Изображение Салавата Юлаева · artwork<br><a href='https://www.openstreetmap.org/node/12077212794'>Источник OSM</a></div>`)[0];
+                popup_cc2ff389d2421a6719cb538331ddc928.setContent(html_faa7f3160db2b24c33d5ba3a4b155b84);
+            
+        
+
+        circle_marker_cd4381a55bd517c44862d5249c6ee81f.bindPopup(popup_cc2ff389d2421a6719cb538331ddc928)
+        ;
+
+        
+    
+    
+            var circle_marker_941bf069ebbc42a9208c00e6656495a7 = L.circleMarker(
+                [54.7277033, 55.9516184],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_c6175d8cf65e9e841905db32f00d47b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_de03c59325a2acbd4627d254b0980bf0 = $(`<div id="html_de03c59325a2acbd4627d254b0980bf0" style="width: 100.0%; height: 100.0%;">For friends · artwork<br><a href='https://www.openstreetmap.org/node/12162487128'>Источник OSM</a></div>`)[0];
+                popup_c6175d8cf65e9e841905db32f00d47b3.setContent(html_de03c59325a2acbd4627d254b0980bf0);
+            
+        
+
+        circle_marker_941bf069ebbc42a9208c00e6656495a7.bindPopup(popup_c6175d8cf65e9e841905db32f00d47b3)
+        ;
+
+        
+    
+    
+            var circle_marker_5a1cb76a2ab37a399adc16162ffcc914 = L.circleMarker(
+                [54.7234929, 55.9465523],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_4db1e18f1567f69f61424c24f9595f0e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_876d880cec19fa8474716b199f10ab9c = $(`<div id="html_876d880cec19fa8474716b199f10ab9c" style="width: 100.0%; height: 100.0%;">Арка искусств · artwork<br><a href='https://www.openstreetmap.org/node/12163676641'>Источник OSM</a></div>`)[0];
+                popup_4db1e18f1567f69f61424c24f9595f0e.setContent(html_876d880cec19fa8474716b199f10ab9c);
+            
+        
+
+        circle_marker_5a1cb76a2ab37a399adc16162ffcc914.bindPopup(popup_4db1e18f1567f69f61424c24f9595f0e)
+        ;
+
+        
+    
+    
+            var circle_marker_d7ad3094831c97147ef1e80c3f50b77a = L.circleMarker(
+                [54.7185953, 55.9521707],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_aa8885bef8a925ca9ee687b8fb09fc4d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d00cc1f9a1781744eb56169359d5dc22 = $(`<div id="html_d00cc1f9a1781744eb56169359d5dc22" style="width: 100.0%; height: 100.0%;">Глухарь · artwork<br><a href='https://www.openstreetmap.org/node/12163676645'>Источник OSM</a></div>`)[0];
+                popup_aa8885bef8a925ca9ee687b8fb09fc4d.setContent(html_d00cc1f9a1781744eb56169359d5dc22);
+            
+        
+
+        circle_marker_d7ad3094831c97147ef1e80c3f50b77a.bindPopup(popup_aa8885bef8a925ca9ee687b8fb09fc4d)
+        ;
+
+        
+    
+    
+            var circle_marker_1230b9029b7ba884477bf5c88174bda8 = L.circleMarker(
+                [54.7191763, 55.9524792],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_69bab5f872257dbe86b19e1e72698fe1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f3393ed77e4684e1f90502e5e0e3fbb = $(`<div id="html_8f3393ed77e4684e1f90502e5e0e3fbb" style="width: 100.0%; height: 100.0%;">Кулик · artwork<br><a href='https://www.openstreetmap.org/node/12163676646'>Источник OSM</a></div>`)[0];
+                popup_69bab5f872257dbe86b19e1e72698fe1.setContent(html_8f3393ed77e4684e1f90502e5e0e3fbb);
+            
+        
+
+        circle_marker_1230b9029b7ba884477bf5c88174bda8.bindPopup(popup_69bab5f872257dbe86b19e1e72698fe1)
+        ;
+
+        
+    
+    
+            var circle_marker_4f281ded6079b190de71e6c4ce83f9e5 = L.circleMarker(
+                [54.7187707, 55.9535469],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_152dbc895419870513cead249eae81b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ba005d7fce069775d43d2b53c96f9755 = $(`<div id="html_ba005d7fce069775d43d2b53c96f9755" style="width: 100.0%; height: 100.0%;">Семья Аксаковых · artwork<br><a href='https://www.openstreetmap.org/node/12163676647'>Источник OSM</a></div>`)[0];
+                popup_152dbc895419870513cead249eae81b3.setContent(html_ba005d7fce069775d43d2b53c96f9755);
+            
+        
+
+        circle_marker_4f281ded6079b190de71e6c4ce83f9e5.bindPopup(popup_152dbc895419870513cead249eae81b3)
+        ;
+
+        
+    
+    
+            var circle_marker_5f2ffa3da1af5c31596fadeaf687f61c = L.circleMarker(
+                [54.71843770000001, 55.9537388],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_0b2957e1b61f7afb43cc8425f3b9bda4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e2861e054ea59a195557dc9a67447047 = $(`<div id="html_e2861e054ea59a195557dc9a67447047" style="width: 100.0%; height: 100.0%;">Журавль · artwork<br><a href='https://www.openstreetmap.org/node/12163676648'>Источник OSM</a></div>`)[0];
+                popup_0b2957e1b61f7afb43cc8425f3b9bda4.setContent(html_e2861e054ea59a195557dc9a67447047);
+            
+        
+
+        circle_marker_5f2ffa3da1af5c31596fadeaf687f61c.bindPopup(popup_0b2957e1b61f7afb43cc8425f3b9bda4)
+        ;
+
+        
+    
+    
+            var circle_marker_132b025689cf80f9929fc2e3a98433da = L.circleMarker(
+                [54.7192116, 55.9531816],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_9c79060e43df58e167855fa34a52e2e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30fd260f161cb7468929f2b9efe201da = $(`<div id="html_30fd260f161cb7468929f2b9efe201da" style="width: 100.0%; height: 100.0%;">Аленький цветочек · artwork<br><a href='https://www.openstreetmap.org/node/12163676661'>Источник OSM</a></div>`)[0];
+                popup_9c79060e43df58e167855fa34a52e2e0.setContent(html_30fd260f161cb7468929f2b9efe201da);
+            
+        
+
+        circle_marker_132b025689cf80f9929fc2e3a98433da.bindPopup(popup_9c79060e43df58e167855fa34a52e2e0)
+        ;
+
+        
+    
+    
+            var circle_marker_b36c484de3b9a1007ed9300a576b7212 = L.circleMarker(
+                [54.7288921, 55.9766684],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_b7771880e0a9958f8c2ac8a0dee4c9a1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_56b011d2689f50a379ab608475560a0d = $(`<div id="html_56b011d2689f50a379ab608475560a0d" style="width: 100.0%; height: 100.0%;">Национальный литературный музей · museum<br><a href='https://www.openstreetmap.org/node/12842516805'>Источник OSM</a></div>`)[0];
+                popup_b7771880e0a9958f8c2ac8a0dee4c9a1.setContent(html_56b011d2689f50a379ab608475560a0d);
+            
+        
+
+        circle_marker_b36c484de3b9a1007ed9300a576b7212.bindPopup(popup_b7771880e0a9958f8c2ac8a0dee4c9a1)
+        ;
+
+        
+    
+    
+            var circle_marker_fd42b87b5518d96f39c250384259067e = L.circleMarker(
+                [54.7277839, 55.9389276],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_78887a6c763aacb758727666ff3820bb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af2afb0eb27238a32a5c00906f300d3a = $(`<div id="html_af2afb0eb27238a32a5c00906f300d3a" style="width: 100.0%; height: 100.0%;">Арка Довлатова · artwork<br><a href='https://www.openstreetmap.org/node/12909664701'>Источник OSM</a></div>`)[0];
+                popup_78887a6c763aacb758727666ff3820bb.setContent(html_af2afb0eb27238a32a5c00906f300d3a);
+            
+        
+
+        circle_marker_fd42b87b5518d96f39c250384259067e.bindPopup(popup_78887a6c763aacb758727666ff3820bb)
+        ;
+
+        
+    
+    
+            var circle_marker_e49f38e1cb177bbcfcc0235f58b68e90 = L.circleMarker(
+                [54.727589399999985, 55.9398284],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_7adc861eeaf21b22f5ce38086041c79a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d4efd5bb8340fa19c39402cdb48acdc = $(`<div id="html_9d4efd5bb8340fa19c39402cdb48acdc" style="width: 100.0%; height: 100.0%;">Советский подъезд · artwork<br><a href='https://www.openstreetmap.org/node/12909664801'>Источник OSM</a></div>`)[0];
+                popup_7adc861eeaf21b22f5ce38086041c79a.setContent(html_9d4efd5bb8340fa19c39402cdb48acdc);
+            
+        
+
+        circle_marker_e49f38e1cb177bbcfcc0235f58b68e90.bindPopup(popup_7adc861eeaf21b22f5ce38086041c79a)
+        ;
+
+        
+    
+    
+            var circle_marker_d0e8735855ad59e145574d4c85d923ee = L.circleMarker(
+                [54.727667099999984, 55.9396796],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_8ce967d84f6f6113a37b3ecbefd99901 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d14e83b72679f4dd2655cfc6329f8e6e = $(`<div id="html_d14e83b72679f4dd2655cfc6329f8e6e" style="width: 100.0%; height: 100.0%;">Телефонная будка · artwork<br><a href='https://www.openstreetmap.org/node/12909664901'>Источник OSM</a></div>`)[0];
+                popup_8ce967d84f6f6113a37b3ecbefd99901.setContent(html_d14e83b72679f4dd2655cfc6329f8e6e);
+            
+        
+
+        circle_marker_d0e8735855ad59e145574d4c85d923ee.bindPopup(popup_8ce967d84f6f6113a37b3ecbefd99901)
+        ;
+
+        
+    
+    
+            var circle_marker_980430ae7e876322732c18b06ea6b813 = L.circleMarker(
+                [54.7277546, 55.939909],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_5463916da04877dfb49c02231be71340 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c50166e6208fdf08de843b5ffd58727e = $(`<div id="html_c50166e6208fdf08de843b5ffd58727e" style="width: 100.0%; height: 100.0%;">Стена Довлатова · artwork<br><a href='https://www.openstreetmap.org/node/12909667801'>Источник OSM</a></div>`)[0];
+                popup_5463916da04877dfb49c02231be71340.setContent(html_c50166e6208fdf08de843b5ffd58727e);
+            
+        
+
+        circle_marker_980430ae7e876322732c18b06ea6b813.bindPopup(popup_5463916da04877dfb49c02231be71340)
+        ;
+
+        
+    
+    
+            var circle_marker_92279c21eeefc3e058e0cb5decc49742 = L.circleMarker(
+                [54.727977799999984, 55.9391892],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_02d6a45cdb8a91e93b3bf8b92494f8e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7b40af6439582b95c39f48d7a9184460 = $(`<div id="html_7b40af6439582b95c39f48d7a9184460" style="width: 100.0%; height: 100.0%;">Открытая книга · artwork<br><a href='https://www.openstreetmap.org/node/12909667901'>Источник OSM</a></div>`)[0];
+                popup_02d6a45cdb8a91e93b3bf8b92494f8e5.setContent(html_7b40af6439582b95c39f48d7a9184460);
+            
+        
+
+        circle_marker_92279c21eeefc3e058e0cb5decc49742.bindPopup(popup_02d6a45cdb8a91e93b3bf8b92494f8e5)
+        ;
+
+        
+    
+    
+            var circle_marker_09419c0b62ebd5453533cf035720d06f = L.circleMarker(
+                [54.7355292, 55.9671514],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_38757ccdeca53f68d3d08bd8f2abd628 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eea8e17796bb979d9450349dcdd6dc53 = $(`<div id="html_eea8e17796bb979d9450349dcdd6dc53" style="width: 100.0%; height: 100.0%;">Экзотариум уфимского музея естественной истории · museum<br><a href='https://www.openstreetmap.org/way/69591617'>Источник OSM</a></div>`)[0];
+                popup_38757ccdeca53f68d3d08bd8f2abd628.setContent(html_eea8e17796bb979d9450349dcdd6dc53);
+            
+        
+
+        circle_marker_09419c0b62ebd5453533cf035720d06f.bindPopup(popup_38757ccdeca53f68d3d08bd8f2abd628)
+        ;
+
+        
+    
+    
+            var circle_marker_0fbd79afd7e329e97ed451c7c1ef7f8c = L.circleMarker(
+                [54.7328641, 55.9532783],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_9203a3187748519f9b39ae25fb35be8d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e7fbba13a89754f4187d1e319ca8d4b = $(`<div id="html_8e7fbba13a89754f4187d1e319ca8d4b" style="width: 100.0%; height: 100.0%;">Дом-музей В. И. Ленина · museum<br><a href='https://www.openstreetmap.org/way/88532820'>Источник OSM</a></div>`)[0];
+                popup_9203a3187748519f9b39ae25fb35be8d.setContent(html_8e7fbba13a89754f4187d1e319ca8d4b);
+            
+        
+
+        circle_marker_0fbd79afd7e329e97ed451c7c1ef7f8c.bindPopup(popup_9203a3187748519f9b39ae25fb35be8d)
+        ;
+
+        
+    
+    
+            var circle_marker_00095bfc92cad436f1bdfb131dc878d8 = L.circleMarker(
+                [54.7257493, 55.9369273],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_41af372473e52bbe8d9e69f2c64ccb8f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2dd0d5933c892be5261a2556f4290299 = $(`<div id="html_2dd0d5933c892be5261a2556f4290299" style="width: 100.0%; height: 100.0%;">Музей полярников им. В. И. Альбанова · museum<br><a href='https://www.openstreetmap.org/way/95408892'>Источник OSM</a></div>`)[0];
+                popup_41af372473e52bbe8d9e69f2c64ccb8f.setContent(html_2dd0d5933c892be5261a2556f4290299);
+            
+        
+
+        circle_marker_00095bfc92cad436f1bdfb131dc878d8.bindPopup(popup_41af372473e52bbe8d9e69f2c64ccb8f)
+        ;
+
+        
+    
+    
+            var circle_marker_5bd79597aa550c6d41015236d32218a7 = L.circleMarker(
+                [54.724412, 55.9361826],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_5e83037509a6c0253b72f56885568dae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5db0809551245c03758f9c906fd2f047 = $(`<div id="html_5db0809551245c03758f9c906fd2f047" style="width: 100.0%; height: 100.0%;">Башкирский государственный художественный музей имени М. В. Нестерова · museum<br><a href='https://www.openstreetmap.org/way/95408994'>Источник OSM</a></div>`)[0];
+                popup_5e83037509a6c0253b72f56885568dae.setContent(html_5db0809551245c03758f9c906fd2f047);
+            
+        
+
+        circle_marker_5bd79597aa550c6d41015236d32218a7.bindPopup(popup_5e83037509a6c0253b72f56885568dae)
+        ;
+
+        
+    
+    
+            var circle_marker_71c9bea71f0b07d9e46cfd944d4140a0 = L.circleMarker(
+                [54.7201455, 55.9469988],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_fb04ebe90b918b99f6a6511c8a6918d4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5eb2321fefa18429e6538ee5903f410f = $(`<div id="html_5eb2321fefa18429e6538ee5903f410f" style="width: 100.0%; height: 100.0%;">Национальный музей РБ · museum<br><a href='https://www.openstreetmap.org/way/95783255'>Источник OSM</a></div>`)[0];
+                popup_fb04ebe90b918b99f6a6511c8a6918d4.setContent(html_5eb2321fefa18429e6538ee5903f410f);
+            
+        
+
+        circle_marker_71c9bea71f0b07d9e46cfd944d4140a0.bindPopup(popup_fb04ebe90b918b99f6a6511c8a6918d4)
+        ;
+
+        
+    
+    
+            var circle_marker_5fec055933199913b1fda4a7377811e1 = L.circleMarker(
+                [54.722756, 55.9365401],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_7d0a7195bb7fcc8216729791fde05e33 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_49b3a505ac52c8d28497c158b802e29a = $(`<div id="html_49b3a505ac52c8d28497c158b802e29a" style="width: 100.0%; height: 100.0%;">дом-музей Мажита Гафури · museum<br><a href='https://www.openstreetmap.org/way/95809562'>Источник OSM</a></div>`)[0];
+                popup_7d0a7195bb7fcc8216729791fde05e33.setContent(html_49b3a505ac52c8d28497c158b802e29a);
+            
+        
+
+        circle_marker_5fec055933199913b1fda4a7377811e1.bindPopup(popup_7d0a7195bb7fcc8216729791fde05e33)
+        ;
+
+        
+    
+    
+            var circle_marker_bd37d2863961617696f42a01bb448722 = L.circleMarker(
+                [54.7135634, 55.951617],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_cc0b1432ddcfa41118bc207ca9b0736b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_55f8e72e510eab4bac64a6a8683206b4 = $(`<div id="html_55f8e72e510eab4bac64a6a8683206b4" style="width: 100.0%; height: 100.0%;">Дом-музей С.Т. Аксакова · museum<br><a href='https://www.openstreetmap.org/way/95809563'>Источник OSM</a></div>`)[0];
+                popup_cc0b1432ddcfa41118bc207ca9b0736b.setContent(html_55f8e72e510eab4bac64a6a8683206b4);
+            
+        
+
+        circle_marker_bd37d2863961617696f42a01bb448722.bindPopup(popup_cc0b1432ddcfa41118bc207ca9b0736b)
+        ;
+
+        
+    
+    
+            var circle_marker_6abf53d35f7a0e4b051b5cd171b53a68 = L.circleMarker(
+                [54.7147965, 55.9459352],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_5750defe916cd01a275fcd678d398af1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a006b1a22a61cbd8ab0a64d645cb4e08 = $(`<div id="html_a006b1a22a61cbd8ab0a64d645cb4e08" style="width: 100.0%; height: 100.0%;">Мемориальный дом-музей А.Э. Тюлькина · museum<br><a href='https://www.openstreetmap.org/way/122001820'>Источник OSM</a></div>`)[0];
+                popup_5750defe916cd01a275fcd678d398af1.setContent(html_a006b1a22a61cbd8ab0a64d645cb4e08);
+            
+        
+
+        circle_marker_6abf53d35f7a0e4b051b5cd171b53a68.bindPopup(popup_5750defe916cd01a275fcd678d398af1)
+        ;
+
+        
+    
+    
+            var circle_marker_c0ee2f778a49fe8982ef4b31ab5f3690 = L.circleMarker(
+                [54.7262169, 55.9622861],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_ed83c26746875718e283c5cbe624a1d8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c7115048b59e84dbf89a96fe409ca148 = $(`<div id="html_c7115048b59e84dbf89a96fe409ca148" style="width: 100.0%; height: 100.0%;">церковь Свет Евангелия · attraction<br><a href='https://www.openstreetmap.org/way/188054447'>Источник OSM</a></div>`)[0];
+                popup_ed83c26746875718e283c5cbe624a1d8.setContent(html_c7115048b59e84dbf89a96fe409ca148);
+            
+        
+
+        circle_marker_c0ee2f778a49fe8982ef4b31ab5f3690.bindPopup(popup_ed83c26746875718e283c5cbe624a1d8)
+        ;
+
+        
+    
+    
+            var circle_marker_65317654790400731b17f1f50588750c = L.circleMarker(
+                [54.7331356, 55.9190134],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_e7c9a9cbcf1e7041c9c15e0197764e67 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_066fc9360292a34def2b4f2182e542f1 = $(`<div id="html_066fc9360292a34def2b4f2182e542f1" style="width: 100.0%; height: 100.0%;">Крестовоздвиженская церковь · attraction<br><a href='https://www.openstreetmap.org/way/222450911'>Источник OSM</a></div>`)[0];
+                popup_e7c9a9cbcf1e7041c9c15e0197764e67.setContent(html_066fc9360292a34def2b4f2182e542f1);
+            
+        
+
+        circle_marker_65317654790400731b17f1f50588750c.bindPopup(popup_e7c9a9cbcf1e7041c9c15e0197764e67)
+        ;
+
+        
+    
+    
+            var circle_marker_f0b9aae4ca300d950056d24cf190e4a4 = L.circleMarker(
+                [54.7326441, 55.9203123],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_2a3263141255f832c8eb703d48ccd2cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c731a9f42f6dcf77afb5f9b1742ec06d = $(`<div id="html_c731a9f42f6dcf77afb5f9b1742ec06d" style="width: 100.0%; height: 100.0%;">Свято-Ермогеновский храм · attraction<br><a href='https://www.openstreetmap.org/way/222450912'>Источник OSM</a></div>`)[0];
+                popup_2a3263141255f832c8eb703d48ccd2cb.setContent(html_c731a9f42f6dcf77afb5f9b1742ec06d);
+            
+        
+
+        circle_marker_f0b9aae4ca300d950056d24cf190e4a4.bindPopup(popup_2a3263141255f832c8eb703d48ccd2cb)
+        ;
+
+        
+    
+    
+            var circle_marker_50433e13422f63585b6122902905d719 = L.circleMarker(
+                [54.7220872, 55.9188354],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_3650007b49c9f5e5ac1654694c3d02e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_afc374f99fbab59a086d2080b45de6ab = $(`<div id="html_afc374f99fbab59a086d2080b45de6ab" style="width: 100.0%; height: 100.0%;">Старая водонапорная башня · attraction<br><a href='https://www.openstreetmap.org/way/250548297'>Источник OSM</a></div>`)[0];
+                popup_3650007b49c9f5e5ac1654694c3d02e5.setContent(html_afc374f99fbab59a086d2080b45de6ab);
+            
+        
+
+        circle_marker_50433e13422f63585b6122902905d719.bindPopup(popup_3650007b49c9f5e5ac1654694c3d02e5)
+        ;
+
+        
+    
+    
+            var circle_marker_fffe175d4291c54b28cc2460956f8fd6 = L.circleMarker(
+                [54.7184025, 55.9434341],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_5b3bb0bb1a5765a3334c1c77c7c7ec59 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b74d315b41e5e5c6d037f2d13ba4040 = $(`<div id="html_1b74d315b41e5e5c6d037f2d13ba4040" style="width: 100.0%; height: 100.0%;">Орден Ленина (1957г. и 1936г.) · attraction<br><a href='https://www.openstreetmap.org/way/599075445'>Источник OSM</a></div>`)[0];
+                popup_5b3bb0bb1a5765a3334c1c77c7c7ec59.setContent(html_1b74d315b41e5e5c6d037f2d13ba4040);
+            
+        
+
+        circle_marker_fffe175d4291c54b28cc2460956f8fd6.bindPopup(popup_5b3bb0bb1a5765a3334c1c77c7c7ec59)
+        ;
+
+        
+    
+    
+            var circle_marker_ded5a448f69c5d911d6d783a7b9c5c09 = L.circleMarker(
+                [54.7100157, 55.9614725],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+        var popup_617a5e320dfc29e80361c8314b3a3fd9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a4df763eacb5bb6764f6a1c247ce3ba9 = $(`<div id="html_a4df763eacb5bb6764f6a1c247ce3ba9" style="width: 100.0%; height: 100.0%;">Колоннада · attraction<br><a href='https://www.openstreetmap.org/way/1350770562'>Источник OSM</a></div>`)[0];
+                popup_617a5e320dfc29e80361c8314b3a3fd9.setContent(html_a4df763eacb5bb6764f6a1c247ce3ba9);
+            
+        
+
+        circle_marker_ded5a448f69c5d911d6d783a7b9c5c09.bindPopup(popup_617a5e320dfc29e80361c8314b3a3fd9)
+        ;
+
+        
+    
+    
+            var marker_0456f14672bc0394d27ecbcef0b2c544 = L.marker(
+                [54.7249825, 55.9441737],
+                {
+}
+            ).addTo(map_7e414478d08c8a3c23278b70aa0424eb);
+        
+    
+            var icon_07ede9471abe697b9f307046349b4607 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_0456f14672bc0394d27ecbcef0b2c544.bindTooltip(
+                `<div>
+                     Гостиный Двор — центр рабочей зоны
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0456f14672bc0394d27ecbcef0b2c544.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0456f14672bc0394d27ecbcef0b2c544.setIcon(icon_07ede9471abe697b9f307046349b4607);
+            
+</script>
+</html>
