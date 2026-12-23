@@ -6,7 +6,7 @@
   "layers": {
     "tourist_pois": {
       "geometry": ["Point"],
-      "min_count": 50,
+      "min_count": 30,
       "id": ["osm_type", "osm_id"],
       "required": ["name", "tourism", "source_url"]
     }

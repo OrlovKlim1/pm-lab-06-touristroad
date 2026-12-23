@@ -31,7 +31,7 @@
 
 | Файл | Содержимое | Источник | CRS | Объектов | Дата |
 |---|---|---|---|---:|---|
-| `tourist_pois.geojson` | Именованные точки/representative points туристических POI внутри рабочей зоны | DS-01 | EPSG:4326; метрики считаются в UTM 40N | 84 | Snapshot OSM 2026-12-20 |
+| `tourist_pois.geojson` | 84 именованные точки DS-01 внутри рабочей зоны: 70 координат OSM nodes и 14 приближённых Overpass `center` для way/relation | DS-01 | EPSG:4326; метрики считаются в UTM 40N | 84 | Snapshot OSM 2026-12-20 |
 | `tourist_pois.gpkg` | Та же очищенная выборка в GeoPackage | DS-01 | EPSG:4326 | 84 | Snapshot OSM 2026-12-20 |
 | `profile_summary.csv` | Профиль геометрий, дублей и обязательных полей | DS-01 | — | 139 raw / 130 в зоне / 84 именных | 21.12.2026 |
 | `attribute_completeness.csv` | Заполненность атрибутов в зоне | DS-01 | — | 130 | 21.12.2026 |
